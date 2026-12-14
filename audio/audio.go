@@ -9,6 +9,7 @@ import (
 
 var buffer *list.List
 var soundtrack *mix.Music
+var enabled = true
 
 func Init() {
 	if buffer == nil {
@@ -16,7 +17,19 @@ func Init() {
 	}
 }
 
+func Enable() {
+	enabled = true
+}
+
+func Disable() {
+	enabled = false
+}
+
 func PlaySFX(path string) {
+	if !enabled {
+		return
+	}
+
 	checkBuffer()
 
 	s, err := mix.LoadWAV(path)
@@ -34,6 +47,10 @@ func PlaySFX(path string) {
 }
 
 func PlaySoundtrack(path string) {
+	if !enabled {
+		return
+	}
+
 	var err error
 
 	soundtrack, err = mix.LoadMUS(path)
@@ -45,10 +62,18 @@ func PlaySoundtrack(path string) {
 }
 
 func PauseSoundtrack() {
+	if !enabled {
+		return
+	}
+
 	mix.PauseMusic()
 }
 
 func ResumeSoundtrack() {
+	if !enabled {
+		return
+	}
+
 	mix.ResumeMusic()
 }
 
@@ -57,6 +82,10 @@ func IsSoundtrackPlaying() bool {
 }
 
 func StopSoundtrack(finish bool) {
+	if !enabled {
+		return
+	}
+
 	if !finish {
 		mix.HaltMusic()
 	}
